@@ -8,6 +8,9 @@ Dashboard aziendale interna per la gestione di:
 - Autenticazione protetta con Supabase Auth  
 - Storage documenti (contratti, proroghe, policy, moduli PDF)
 
+  <img width="891" height="612" alt="Screenshot 2025-12-06 at 15 39 27" src="https://github.com/user-attachments/assets/1f25babc-a62f-48e6-944f-6f25415f071d" />
+
+
 Il progetto è in sviluppo ed è già strutturato in modo scalabile, modulare e sicuro, utilizzando Next.js App Router e Supabase con RLS.
 
 ---
