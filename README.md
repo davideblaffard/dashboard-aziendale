@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Dashboard Aziendale – Next.js + Supabase
 
-## Getting Started
+Dashboard aziendale interna per la gestione di:
 
-First, run the development server:
+- Dipendenti e contratti  
+- Fornitori e moduli d’ordine  
+- Ruoli e permessi (HR, Area Manager, Store Manager, Admin)  
+- Autenticazione protetta con Supabase Auth  
+- Storage documenti (contratti, proroghe, policy, moduli PDF)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Il progetto è in sviluppo ed è già strutturato in modo scalabile, modulare e sicuro, utilizzando Next.js App Router e Supabase con RLS.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🧱 Stack Tecnologico
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Frontend
+- Next.js 15 (App Router)  
+- React 19  
+- TypeScript  
+- Tailwind CSS  
+- Server Components / Server Actions  
 
-## Learn More
+### Backend
+- Supabase PostgreSQL  
+- Supabase Auth  
+- Supabase Storage  
+- Row Level Security (RLS)  
+- API custom tramite route handlers  
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🏗️ Architettura del progetto
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+app/
+layout.tsx → layout globale (sidebar + topbar)
+page.tsx → dashboard protetta
+login/page.tsx → login client-side
 
-## Deploy on Vercel
+ordini/
+page.tsx → lista fornitori
+[supplierId]/page.tsx → dettaglio fornitore + contatti + moduli
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+contratti/
+page.tsx → lista dipendenti
+[employeeId]/page.tsx → dettaglio dipendente + documenti
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+components/
+layout/Topbar.tsx → login/logout + stato utente
+ui/ → componenti riutilizzabili
+ordini/ → sezioni fornitori
+contratti/ → sezioni dipendenti
+
+lib/
+supabaseClient.ts → Supabase client browser-side
+supabaseServer.ts → Supabase client server-side
+types.ts → Tipi TypeScript condivisi
+
+
+---
+
+## 🔐 Autenticazione & Sicurezza
+
+- Login client-side con Supabase Auth  
+- Logout dalla topbar  
+- Pagine protette lato server (redirect se non autenticato)  
+- RLS in Supabase (in progress)  
+- Topbar reattiva allo stato utente  
+
+---
+
+## ✅ Funzionalità completate
+
+### ✔️ Autenticazione
+- Login funzionante  
+- Logout funzionante  
+- Persistenza sessione  
+- Redirect automatici  
+
+### ✔️ Dashboard (protetta)
+UI base pronta ed estendibile.
+
+### ✔️ Gestione Fornitori
+- Lista fornitori  
+- Dettaglio fornitore con:
+  - Info base
+  - Contatti (`supplier_contacts`)
+  - Moduli d’ordine (`order_forms`)
+
+### ✔️ Gestione Dipendenti & Contratti
+- Lista dipendenti  
+- Dettaglio dipendente con:
+  - Info anagrafiche
+  - Assegnazione store
+  - Stato contratto
+  - Documenti (`employee_documents`)
+
+### ✔️ Compatibilità con Next.js 15
+- Corretto uso di `params` come Promise  
+- Server-side fetch tramite `createSupabaseServerClient`  
+- Routing dinamico funzionante  
+
+---
+
+## 🚧 Prossimi step
+
+- Upload documenti dipendenti  
+- Upload moduli fornitori  
+- Creazione contatti fornitore da UI  
+- Moduli gestione store e profili  
+- RLS avanzata basata su ruoli (HR, Area Manager, Store Manager)  
+- Filtri avanzati per liste (ruolo, store, stato, categoria)  
+- Workflow richieste d’ordine (bozza → approvazione)  
+
+---
+
+

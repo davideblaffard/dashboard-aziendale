@@ -57,7 +57,7 @@ export default function Topbar() {
     );
   };
 
-  // stato loading: barra stile macOS con placeholder leggero
+  // stato loading
   if (initialLoading) {
     return (
       <header className="h-14 flex items-center justify-between px-6 border-b border-slate-200/60 bg-white/70 backdrop-blur-md">
